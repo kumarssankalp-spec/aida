@@ -102,7 +102,6 @@ const getPageName = (path: string): string => {
     '/services/digital-marketing': 'Digital Marketing',
     '/contact': 'Contact Us',
     '/get-started': 'Get Started (Lead Form)',
-    '/team': 'Our Team',
     '/faq': 'FAQ',
     '/legal/privacy-policy': 'Privacy Policy',
     '/legal/terms-conditions': 'Terms & Conditions',

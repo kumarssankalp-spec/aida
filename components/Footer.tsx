@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { sendNewsletterSubscription } from '@/lib/emailService';
+import { PRODUCTS } from '@/lib/products';
 
 
 interface FooterProps {
@@ -15,6 +16,7 @@ export default function Footer({ className = '', id }: FooterProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'success' | 'error' | null>(null);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [productsOpen, setProductsOpen] = useState(false);
   const [legalOpen, setLegalOpen] = useState(false);
   const currentYear = new Date().getFullYear();
 
@@ -107,6 +109,49 @@ export default function Footer({ className = '', id }: FooterProps) {
               </div>
             </div>
 
+            {/* Products Dropdown (AIDA's own products, from lib/products) */}
+            <div
+              onMouseEnter={() => setProductsOpen(true)}
+              onMouseLeave={() => setProductsOpen(false)}
+            >
+              <button
+                onClick={() => setProductsOpen(!productsOpen)}
+                aria-expanded={productsOpen}
+                className="flex items-center gap-2 text-left text-xl sm:text-2xl font-normal hover:text-[#5919C1] transition mb-4"
+              >
+                <span>Products</span>
+                <svg
+                  className={`w-4 h-4 transition-transform duration-300 ${productsOpen ? 'rotate-180' : ''}`}
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+
+              <div
+                className={`overflow-hidden transition-all duration-500 ease-in-out ${
+                  productsOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+                }`}
+              >
+                <ul className="space-y-3 mb-6 ml-6  pl-1">
+                  {PRODUCTS.map((p) => (
+                    <li key={p.slug} className="flex items-center gap-2">
+                      <Link href={p.href} scroll={true} className="text-base sm:text-lg hover:text-[#5919C1] transition inline-block relative pb-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-[#000000] after:transition-all after:duration-300 hover:after:w-[110%]">
+                        {p.name}
+                      </Link>
+                      {p.isNew ? (
+                        <span className="rounded-full bg-[#5919C1] px-1.5 py-0.5 text-[10px] font-semibold uppercase leading-none tracking-wide text-white">
+                          New
+                        </span>
+                      ) : null}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
             {/* FAQ Button */}
             <Link
               href="/faq"
@@ -192,7 +237,7 @@ export default function Footer({ className = '', id }: FooterProps) {
                     {isSubmitting 
                       ? (
                         <>
-                          <span>Subscribing</span>
+                          <span>Submitting</span>
                           <span className="inline-flex gap-0.5 pb-1">
                             <span className="w-1.5 h-1.5 bg-[#5919C1]  rounded-full animate-[wave_1.2s_infinite_ease-in-out]"></span>
                             <span className="w-1.5 h-1.5 bg-[#5919C1]  rounded-full animate-[wave_1.2s_infinite_ease-in-out] [animation-delay:0.2s]"></span>
@@ -203,8 +248,8 @@ export default function Footer({ className = '', id }: FooterProps) {
                       : submitStatus === 'error'
                       ? "Try Again"
                       : submitStatus === 'success' 
-                      ? "Subscribed"
-                      : 'Subscribe'}
+                      ? "Submitted"
+                      : 'Submit'}
                   </span>
                 </button>
               </div>

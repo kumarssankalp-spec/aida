@@ -2,13 +2,17 @@ import type { Metadata } from "next";
 import { Wix_Madefor_Display, Borel } from "next/font/google";
 import { Suspense } from "react";
 import Script from "next/script";
+import "lenis/dist/lenis.css";
 import "./globals.css";
+import SmoothScroll from "@/components/SmoothScroll";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CookieConsent from "@/components/CookieConsent";
 import ScrollToTop from "@/components/ScrollToTop";
 import ScrollToTopOnMount from "@/components/ScrollToTopOnMount";
 import JourneyTracker from "@/components/JourneyTracker";
+import { SITE_URL } from "@/lib/site";
+import { JsonLd, SITE_JSON_LD } from "@/lib/json-ld";
 
 const wixMadefor = Wix_Madefor_Display({ 
   subsets: ["latin"],
@@ -23,6 +27,10 @@ const borel = Borel({
 });
 
 export const metadata: Metadata = {
+  // Every relative link in the metadata (canonical, share pictures) is resolved against the live address.
+  metadataBase: new URL(SITE_URL),
+  // The home page's canonical (its page is a client component, so it lives here). Every other page sets its own.
+  alternates: { canonical: "/" },
   title: {
     default: "AIDA Corporation | AI, Big Data & Technology Solutions",
     template: "%s | AIDA Corporation"
@@ -58,7 +66,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://aidacorp.in",
+    url: "/",
     title: "AIDA Corporation | AI, Big Data & Technology Solutions",
     description: "Leading technology solutions provider specializing in AI, Big Data, and Digital Marketing.",
     siteName: "AIDA Corporation",
@@ -76,7 +84,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" style={{ scrollBehavior: 'smooth' }}>
+    // No CSS `scroll-behavior: smooth` here: Lenis (SmoothScroll) does the smoothing and the two fight each other.
+    <html lang="en">
       <head>
         {/* Google Tag Manager */}
         <Script
@@ -134,17 +143,20 @@ export default function RootLayout({
           />
         </noscript>
         {/* End Meta Pixel (noscript) */}
-        <ScrollToTopOnMount />
-        <Suspense fallback={null}>
-          <JourneyTracker />
-        </Suspense>
-        <Header />
-        <main className="min-h-screen" style={{ position: 'relative', isolation: 'isolate' }}>
-          {children}
-        </main>
-        <Footer id="footer" />
-        <CookieConsent />
-        <ScrollToTop />
+        <JsonLd data={SITE_JSON_LD} />
+        <SmoothScroll>
+          <ScrollToTopOnMount />
+          <Suspense fallback={null}>
+            <JourneyTracker />
+          </Suspense>
+          <Header />
+          <main className="min-h-screen" style={{ position: 'relative', isolation: 'isolate' }}>
+            {children}
+          </main>
+          <Footer id="footer" />
+          <CookieConsent />
+          <ScrollToTop />
+        </SmoothScroll>
       </body>
     </html>
   );

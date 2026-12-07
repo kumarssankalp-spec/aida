@@ -67,6 +67,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     description: meta.description,
     keywords: meta.keywords,
     openGraph: {
+      images: '/opengraph-image',
       title: meta.title,
       description: meta.description,
       type: 'website',

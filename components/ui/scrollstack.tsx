@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useLayoutEffect, useRef, useCallback, useState, useEffect } from 'react';
 import type { ReactNode } from 'react';
 import Lenis from 'lenis';
@@ -62,6 +64,7 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
   const stackCompletedRef = useRef(false);
   const animationFrameRef = useRef<number | null>(null);
   const lenisRef = useRef<Lenis | null>(null);
+  const unsubscribeSharedRef = useRef<(() => void) | null>(null);
   const cardsRef = useRef<HTMLElement[]>([]);
   const lastTransformsRef = useRef(new Map<number, any>());
   const isUpdatingRef = useRef(false);
@@ -280,28 +283,12 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
 
   const setupLenis = useCallback(() => {
     if (useWindowScroll) {
-      const lenis = new Lenis({
-        duration: 1,
-        easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        smoothWheel: true,
-        touchMultiplier: 1.5,
-        infinite: false,
-        wheelMultiplier: 0.8,
-        lerp: 0.08,
-        syncTouch: true,
-        syncTouchLerp: 0.1
-      });
-
-      lenis.on('scroll', handleScroll);
-
-      const raf = (time: number) => {
-        lenis.raf(time);
-        animationFrameRef.current = requestAnimationFrame(raf);
-      };
-      animationFrameRef.current = requestAnimationFrame(raf);
-
-      lenisRef.current = lenis;
-      return lenis;
+      // The site-wide smooth scroll (components/SmoothScroll) already drives the window
+      // and moves the real window scroll each frame, so just follow the window's scroll
+      // events. Never start a second window Lenis: two would fight over the same scroll.
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      unsubscribeSharedRef.current = () => window.removeEventListener('scroll', handleScroll);
+      return null;
     } else {
       const scroller = scrollerRef.current;
       if (!scroller) return;
@@ -367,8 +354,13 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
       if (animationFrameRef.current) {
         cancelAnimationFrame(animationFrameRef.current);
       }
+      if (unsubscribeSharedRef.current) {
+        unsubscribeSharedRef.current();
+        unsubscribeSharedRef.current = null;
+      }
       if (lenisRef.current) {
         lenisRef.current.destroy();
+        lenisRef.current = null;
       }
       stackCompletedRef.current = false;
       cardsRef.current = [];

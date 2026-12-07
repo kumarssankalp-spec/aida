@@ -1,7 +1,9 @@
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from 'next';
+import { PRODUCTS } from '@/lib/products';
+import { SITE_URL } from '@/lib/site';
  
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://aidacorp.in';
+  const baseUrl = SITE_URL;
   const currentDate = new Date();
   
   return [
@@ -22,6 +24,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: currentDate,
       changeFrequency: 'monthly',
       priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/get-started`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly',
+      priority: 0.6,
     },
     {
       url: `${baseUrl}/faq`,
@@ -53,6 +61,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.9,
     },
+    ...PRODUCTS.map((p) => ({
+      url: `${baseUrl}${p.href}`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+    })),
     {
       url: `${baseUrl}/legal/privacy-policy`,
       lastModified: currentDate,

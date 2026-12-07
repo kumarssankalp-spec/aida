@@ -1,30 +1,16 @@
-import { MetadataRoute } from 'next'
- 
+import type { MetadataRoute } from 'next';
+import { SITE_URL } from '@/lib/site';
+
+// Everything is open to search engines except the form endpoint and the
+// page people only see after sending a form.
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: '*',
-      allow: [
-        '/',
-        '/about',
-        '/services/*',
-        '/artificial-intelligence',
-        '/big-data-analysis',
-        '/digital-marketing',
-        '/technology-services',
-        '/contact',
-        '/contact-us',
-        '/get-started',
-        '/faq',
-        '/team',
-        '/legal/*',
-        '/cookie-policy',
-        '/privacy-policy',
-        '/terms-conditions',
-        '/disclaimer',
-      ],
-      disallow: ['/api/', '/admin/'],
+      allow: '/',
+      disallow: ['/api/', '/thank-you'],
     },
-    sitemap: 'https://aidacorp.in/sitemap.xml',
-  }
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
+  };
 }

@@ -1,10 +1,11 @@
-﻿'use client';
+'use client';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import React from 'react';
 import { motion, MotionConfig, useInView, useScroll, useTransform, useMotionValue, useAnimation } from 'framer-motion';
 import { useRef, useEffect, useState } from 'react';
 import NumberFlow, { useCanAnimate } from '@number-flow/react';
+import { smoothScrollTo } from '@/components/SmoothScroll';
 
 const MotionNumberFlow = motion.create(NumberFlow);
 
@@ -557,7 +558,7 @@ export default function DigitalMarketingPage() {
       // Disable all scroll-based animations temporarily
       document.body.style.pointerEvents = 'none';
       
-      ctaSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      smoothScrollTo(ctaSection);
       
       // Re-enable pointer events after scroll completes
       setTimeout(() => {

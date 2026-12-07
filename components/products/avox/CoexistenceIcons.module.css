@@ -1,0 +1,156 @@
+/*
+ * The three animated line icons under "Keep the WhatsApp Business app you
+ * know" (CoexistenceIcons.tsx). Drawn in currentColor (the section's green).
+ * CSS only: paused while off screen by `PlayWhenVisible` (data-paused on an
+ * ancestor) and standing still, fully drawn, under reduced motion.
+ */
+
+.icon {
+  overflow: visible;
+}
+
+[data-paused="true"] .icon,
+[data-paused="true"] .icon * {
+  animation-play-state: paused;
+}
+
+/* Your number: the handset gives a short ring, its signal arcs light up in turn. */
+.ring {
+  transform-box: fill-box;
+  transform-origin: 30% 70%;
+  animation: ring 3.6s ease-in-out infinite;
+}
+
+.arc {
+  opacity: 0.2;
+  animation: arc 3.6s ease-out infinite;
+}
+
+.arcFar {
+  animation-delay: 0.2s;
+}
+
+@keyframes ring {
+  0%,
+  62%,
+  100% {
+    transform: rotate(0deg);
+  }
+  66% {
+    transform: rotate(-11deg);
+  }
+  70% {
+    transform: rotate(9deg);
+  }
+  74% {
+    transform: rotate(-7deg);
+  }
+  78% {
+    transform: rotate(4deg);
+  }
+  82% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes arc {
+  0%,
+  58% {
+    opacity: 0.2;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.2;
+  }
+}
+
+/* Your app: a message bubble pops up on the phone with typing dots. */
+.bubble {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  animation: bubble 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dot 1.2s ease-in-out infinite;
+}
+
+.dot2 {
+  animation-delay: 0.15s;
+}
+
+.dot3 {
+  animation-delay: 0.3s;
+}
+
+@keyframes bubble {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  14%,
+  84% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes dot {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-1.3px);
+    opacity: 1;
+  }
+}
+
+/* Your chat history: the clock's arrow draws back round, its hand turns. */
+.history {
+  stroke-dasharray: 100;
+  animation: history 5s ease-in-out infinite;
+}
+
+.hand {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+  animation: hand 5s linear infinite;
+}
+
+@keyframes history {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  40%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hand {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon,
+  .icon * {
+    animation: none !important;
+  }
+
+  .arc {
+    opacity: 1;
+  }
+}

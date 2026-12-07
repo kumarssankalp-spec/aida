@@ -1,8 +1,9 @@
-﻿'use client';
+'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import { smoothScrollTo } from '@/components/SmoothScroll';
 
 const tech1Data = [
   {
@@ -92,7 +93,7 @@ export default function AIPage() {
     setTimeout(() => {
       const element = document.getElementById(`service-${index}`);
       if (element) {
-        element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        smoothScrollTo(element, { block: 'center' });
       }
     }, 100);
   };

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { smoothScrollTo } from '@/components/SmoothScroll';
 
 export default function ScrollToTop() {
   const [isVisible, setIsVisible] = useState(false);
@@ -29,10 +30,7 @@ export default function ScrollToTop() {
 
   const scrollToTop = () => {
     setIsScrolling(true);
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
+    smoothScrollTo(0);
     
     // Reset scrolling state after animation completes
     setTimeout(() => {
